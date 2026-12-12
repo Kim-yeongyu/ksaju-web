@@ -74,6 +74,7 @@ select,input[type=time],input[type=text]{width:100%;min-height:44px;padding:8px 
 .yrs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .yrs span{font-size:14px;border-radius:6px;padding:3px 9px;white-space:nowrap;background:var(--band)}
 .yrs.b span{color:var(--red)}.yrs.g span{color:var(--good)}
+.why{font-size:14px;color:var(--mute)}
 .tip{background:var(--band);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15px}
 .note{font-size:13px;color:var(--mute)}
 .ft{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
@@ -217,6 +218,11 @@ call('/health').catch(() => {});
 /* 결과 그리기 */
 const li = (xs, k) => xs && xs.length ? `<ul class="list ${k}">${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 const yrs = (t, xs, k) => xs && xs.length ? `<p class="lab2">${esc(t)}</p><div class="yrs ${k}">${xs.map(y => `<span>${esc(y)}</span>`).join('')}</div>` : '';
+/* 해 목록과 그해의 이유(2026-12-12 사용자 '원인도 알려줘야') */
+const yrsWhy = (t, xs, k, why) => xs && xs.length ? `<p class="lab2">${esc(t)}</p><ul class="list ${k}">${xs.map(y => {
+  const w = (why || {})[y.replace('(올해)', '')] || [];
+  return `<li><b class="mo">${esc(y)}</b>${w.map(([h, ns]) => `<br><span class="why">${esc(h)}: ${esc(ns.join(', '))}</span>`).join('')}</li>`;
+}).join('')}</ul>` : '';
 const sec = (title, body) => `<section class="sec"><h2>${esc(title)}</h2>${body}</section>`;
 const months = (t, xs, k) => xs && xs.length ? `<p class="lab2">${esc(t)}</p><ul class="list ${k}">${xs.map(m => `<li><b class="mo">${esc(m['달'])}</b>${m['이유'] ? `<br>${esc(m['이유'])}` : ''}</li>`).join('')}</ul>` : '';
 const paras = xs => (xs || []).map(x => `<p class="para">${esc(x)}</p>`).join('');
@@ -274,7 +280,7 @@ function drawMe(o, w, name) {
   }
   const n = o['지금_10년'];
   if (n) h += sec(`현재 대운 (${n['나이']})`, paras(n['paras']) + (n['태도'] ? `<p class="tip">${esc(n['태도'])}</p>` : '') +
-    yrs('조심할 해', n['조심할 해'], 'b') + yrs('좋아지는 해', n['좋아지는 해'], 'g') + yrs('좋은 점과 조심할 점이 함께 있는 해', n['함께 있는 해'], ''));
+    yrsWhy('조심할 해', n['조심할 해'], 'b', n['해_이유']) + yrsWhy('좋아지는 해', n['좋아지는 해'], 'g', n['해_이유']) + yrsWhy('좋은 점과 조심할 점이 함께 있는 해', n['함께 있는 해'], 'n', n['해_이유']));
   if (o['분야']) {
     const fs = Object.keys(o['분야']); if (field >= fs.length) field = 0;
     h += sec('분야별로 보기', `<div class="ft" role="group" aria-label="분야">${fs.map((f, i) => `<button type="button" data-f="${i}" aria-pressed="${i === field}">${esc(f)}</button>`).join('')}</div>` + li(o['분야'][fs[field]], 'n'));
