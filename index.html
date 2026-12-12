@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사주 풀이</title>
+<meta name="description" content="생년월일과 태어난 시각으로 타고난 성격, 올해, 현재 대운 풀이를 쉬운 말로 보여 드립니다.">
+<!-- 계산 주소. Supabase 함수 주소를 넣습니다(예: https://프로젝트아이디.supabase.co/functions/v1/saju). 비워 두면 이 화면과 같은 곳의 /api/saju를 씁니다. -->
+<meta name="saju-api" content="https://ipbmymfmdlflkzzlvdod.supabase.co/functions/v1/saju">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 차분하고 다정한 상담 메모 / IDEA 먹으로 쓴 풀이 종이에 붉은 인주 도장 / PICTURE 맨 위 한눈에 카드가 그림 역할
+   COLOUR 흰 종이, 먹색, 인주 빨강, 돌빛 띠 / TYPE 제목 Noto Serif KR, 본문 Noto Sans KR / LAYOUT 한 줄 세로 카드, 휴대폰 우선 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15130f);--band:light-dark(#f1eee8,#1e1b17);--ink:light-dark(#1d1b18,#ece7df);--mute:light-dark(#6b655c,#a39b8f);--red:light-dark(#b8322a,#e0685c);--line:light-dark(#e2ddd4,#34302a);--good:light-dark(#2f6b4f,#7cc3a0);--card:light-dark(#ffffff,#1a1814)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.2;text-wrap:balance;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);border-bottom:1px solid var(--line);padding:22px 0 16px}
+.top p{margin:6px 0 14px;color:var(--mute);font-size:15px}
+.menu{display:flex;border:1px solid var(--ink);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.menu button{flex:none;font-size:15px;font-weight:700;border:0;background:var(--card);padding:9px 18px;min-height:44px;cursor:pointer}
+.menu button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+form{margin:20px 0 6px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:16px 16px 4px;margin:0 0 14px;background:var(--card)}
+legend{font:700 18px "Noto Serif KR",serif;padding:0 6px}
+.row{display:grid;gap:6px;margin-bottom:14px}
+.lab{font-weight:500;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;display:flex;align-items:center}
+.seg input:checked+label{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--red);outline-offset:2px}
+.three{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+select,input[type=time],input[type=text]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:40px}
+.chk input{width:20px;height:20px}
+.hint{font-size:13.5px;color:var(--mute);margin:0}
+.go{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.go:disabled{opacity:.55;cursor:wait}
+.status{font-size:14px;color:var(--mute);margin:10px 0 0;text-align:center}
+.err{color:var(--red);font-weight:500}
+.hero{margin:22px 0 8px;border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;position:relative;background:var(--card)}
+.seal{position:absolute;top:16px;right:16px;width:46px;height:46px;border:2px solid var(--red);color:var(--red);border-radius:8px;display:grid;place-items:center;font:700 15px/1.1 "Noto Serif KR",serif;transform:rotate(-6deg);text-align:center}
+.hero h2{font-size:21px;margin-right:56px}
+.hero .who{font-size:13px;color:var(--mute);margin:4px 56px 12px 0}
+.hero p{margin:10px 0 0}
+.hero .story{font-size:16.5px;line-height:1.85;word-break:keep-all}
+.k{display:block;font-size:13px;color:var(--red);font-weight:700}
+.score{font:700 40px/1 "Noto Serif KR",serif;color:var(--red);margin-right:2px}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 4px}.scores>div{background:var(--band);border-radius:10px;padding:12px}
+.sec{margin:26px 0}
+.sec h2{font-size:22px;margin-bottom:6px}
+.lead{font-size:17px;margin:6px 0 10px}
+.para{margin:0 0 12px;font-size:16.5px}
+.mo{font-weight:700}
+.list{list-style:none;padding:0;margin:8px 0}
+.list li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative}
+.list li::before{position:absolute;left:2px;top:9px;font-weight:700}
+.list.g li::before{content:"＋";color:var(--good)}
+.list.b li::before{content:"！";color:var(--red)}
+.list.n li::before{content:"·";color:var(--mute)}
+.lab2{font-size:14px;font-weight:700;margin:14px 0 0;color:var(--mute)}
+.yrs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.yrs span{font-size:14px;border-radius:6px;padding:3px 9px;white-space:nowrap;background:var(--band)}
+.yrs.b span{color:var(--red)}.yrs.g span{color:var(--good)}
+.tip{background:var(--band);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15px}
+.note{font-size:13px;color:var(--mute)}
+.ft{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ft button{font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;min-height:40px;cursor:pointer}
+.ft button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:700}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+pre{white-space:pre-wrap;font:13px/1.6 "Noto Sans KR",sans-serif;background:var(--band);border-radius:10px;padding:14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.end{font-size:13px;color:var(--mute);margin:30px 0 40px}
+</style>
+<header class="top"><div class="wrap">
+  <h1 style="font-size:28px">사주 풀이</h1>
+  <p>태어난 날과 시각으로 타고난 성격과 운의 흐름을 쉬운 말로 풀어 드립니다.</p>
+  <div class="menu" role="group" aria-label="메뉴" hidden><button type="button" data-m="me" aria-pressed="true">내 사주</button><button type="button" data-m="g" aria-pressed="false">궁합</button></div>
+</div></header>
+
+<main class="wrap">
+<form id="f" novalidate>
+  <fieldset id="relBox" hidden><legend>관계</legend>
+    <div class="row"><div class="seg"><input type="radio" name="rel" id="r1" value="연인·부부" checked><label for="r1">연인·부부</label><input type="radio" name="rel" id="r2" value="동업·직장"><label for="r2">동업·직장</label></div>
+    <p class="hint" id="relHint">연인·부부 궁합은 남자 한 사람, 여자 한 사람을 넣어 주세요.</p></div>
+  </fieldset>
+  <div id="people"></div>
+  <button class="go" id="go" type="submit">풀이 보기</button>
+  <p class="status" id="st" aria-live="polite"></p>
+  <p class="hint" style="text-align:center;margin-top:6px">입력한 정보는 풀이 계산에만 쓰고, 저장하거나 기록하지 않습니다.</p>
+</form>
+<section id="out" aria-live="polite"></section>
+</main>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 시진 시간표: 한국 출생은 30분 보정(축시 01:30~03:29), 해외 출생은 보정 없이 정각(축시 01:00~02:59) — 결정표 D089 ②·D100 */
+const SJ = ['축','인','묘','진','사','오','미','신','유','술','해'];
+const hh = (m) => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const sijinOpts = (korea) => SJ.map((n, i) => { const s = 60 + 120 * i + (korea ? 30 : 0); return `<option value="${n}">${n}시 (${hh(s)}~${hh(s + 119)})</option>`; }).join('');
+let mode = 'me';
+
+/* 한 사람 입력 칸 */
+function person(id, title, fixedGender, withName) {
+  const gsel = fixedGender ? `<input type="hidden" id="${id}g" value="${fixedGender}">`
+    : `<div class="row"><span class="lab">성별</span><div class="seg"><input type="radio" name="${id}g" id="${id}g1" value="남" checked><label for="${id}g1">남자</label><input type="radio" name="${id}g" id="${id}g2" value="여"><label for="${id}g2">여자</label></div></div>`;
+  const nm = withName ? `<div class="row"><label class="lab" for="${id}name">이름이나 별명 (선택)</label>
+      <input type="text" id="${id}name" maxlength="12" autocomplete="off" placeholder="비워 두어도 됩니다">
+      <p class="hint">풀이 글에 넣어 읽기 편하게 할 뿐이며, 서버로 보내지 않고 저장하지 않습니다.</p></div>` : '';
+  return `<fieldset data-p="${id}"><legend>${esc(title)}</legend>
+    ${nm}
+    <div class="row"><span class="lab">달력</span>
+      <div class="seg"><input type="radio" name="${id}cal" id="${id}c1" value="양력" checked><label for="${id}c1">양력</label><input type="radio" name="${id}cal" id="${id}c2" value="음력"><label for="${id}c2">음력</label></div>
+      <label class="chk" id="${id}leapRow" hidden><input type="checkbox" id="${id}leap"> 윤달</label></div>
+    <div class="row"><span class="lab">태어난 날</span>
+      <div class="three"><select id="${id}y" aria-label="년"></select><select id="${id}m" aria-label="월"></select><select id="${id}d" aria-label="일"></select></div></div>
+    <div class="row"><span class="lab">태어난 시각</span>
+      <div class="seg"><input type="radio" name="${id}tm" id="${id}t1" value="time" checked><label for="${id}t1">시각을 알아요</label><input type="radio" name="${id}tm" id="${id}t2" value="sijin"><label for="${id}t2">시(時)만 알아요</label><input type="radio" name="${id}tm" id="${id}t3" value="none"><label for="${id}t3">몰라요</label></div>
+      <input type="time" id="${id}time" aria-label="태어난 시각">
+      <select id="${id}sijin" hidden aria-label="태어난 시">${sijinOpts(true)}</select>
+      <p class="hint" id="${id}tmHint"></p></div>
+    ${gsel}
+    <div class="row"><span class="lab">태어난 곳</span>
+      <div class="seg"><input type="radio" name="${id}pl" id="${id}p1" value="한국" checked><label for="${id}p1">한국</label><input type="radio" name="${id}pl" id="${id}p2" value="해외"><label for="${id}p2">해외</label></div>
+      <p class="hint" id="${id}placeHint" hidden>해외에서 태어났다면 그 나라 시계의 날짜·시각을 양력으로 그대로 넣어 주세요. 따로 바꿔 계산하지 않습니다.</p></div>
+  </fieldset>`;
+}
+const val = (id, name) => (document.querySelector(`input[name="${id}${name}"]:checked`) || {}).value;
+/* 달마다 날짜 수: 양력은 실제 날짜 수(2월 28·29일), 음력은 30일까지(없는 날이면 계산할 때 알려 드림) */
+function fillDays(id) {
+  const y = +$(`#${id}y`).value, m = +$(`#${id}m`).value, d = $(`#${id}d`);
+  const n = val(id, 'cal') === '음력' ? 30 : new Date(y, m, 0).getDate();
+  const keep = Math.min(+d.value || 1, n);
+  d.innerHTML = Array.from({length: n}, (_, i) => `<option value="${i + 1}" ${i + 1 === keep ? 'selected' : ''}>${i + 1}일</option>`).join('');
+}
+function wire(id) {
+  $(`#${id}y`).innerHTML = Array.from({length: 2050 - 1900 + 1}, (_, i) => 2050 - i).map(v => `<option ${v === 1990 ? 'selected' : ''}>${v}</option>`).join('');
+  $(`#${id}m`).innerHTML = Array.from({length: 12}, (_, i) => `<option value="${i + 1}">${i + 1}월</option>`).join('');
+  const sync = () => {
+    $(`#${id}leapRow`).hidden = val(id, 'cal') !== '음력';
+    const tm = val(id, 'tm');
+    $(`#${id}time`).hidden = tm !== 'time'; $(`#${id}sijin`).hidden = tm !== 'sijin';
+    $(`#${id}tmHint`).textContent = tm === 'none' ? '태어난 시각을 모르면 사주의 네 번째 기둥(시주)을 세울 수 없어 풀이를 드릴 수 없습니다.'
+      : tm === 'sijin' ? '자시(밤 11시 30분~새벽 1시 29분)는 날짜가 갈리는 때라 시각으로 넣어 주세요.'
+      : '병원 기록이나 출생 수첩의 시각이 가장 정확합니다. 그때 시계에 적힌 시각을 그대로 넣어 주세요.';
+    const korea = val(id, 'pl') !== '해외';
+    $(`#${id}placeHint`).hidden = korea;
+    const sel = $(`#${id}sijin`), keepSj = sel.value; sel.innerHTML = sijinOpts(korea); sel.value = keepSj;
+    if (!korea && val(id, 'cal') === '음력') { $(`#${id}c1`).checked = true; $(`#${id}leapRow`).hidden = true; }
+    fillDays(id);
+  };
+  document.querySelectorAll(`input[name="${id}cal"],input[name="${id}tm"],input[name="${id}pl"]`).forEach(e => e.addEventListener('change', sync));
+  [`#${id}y`, `#${id}m`].forEach(s => $(s).addEventListener('change', sync));
+  sync();
+}
+function read(id) {
+  const tm = val(id, 'tm');
+  const gEl = $(`#${id}g`);
+  const a = {cal: val(id, 'cal'), leap: $(`#${id}leap`).checked, y: +$(`#${id}y`).value, m: +$(`#${id}m`).value, d: +$(`#${id}d`).value,
+             gender: gEl ? gEl.value : val(id, 'g'), place: val(id, 'pl') === '해외' ? '해외' : '한국'};
+  if (tm === 'none') throw new Error('태어난 시각을 모르면 시주를 세울 수 없어 풀이를 드릴 수 없습니다.');
+  if (tm === 'time') {
+    const tv = ($(`#${id}time`).value || '').trim();
+    if (!/^\d{1,2}:\d{2}/.test(tv)) throw new Error('태어난 시각을 넣어 주세요. 시각을 모르면 풀이를 드릴 수 없습니다.');
+    const [h, mi] = tv.split(':').map(Number);
+    a.hour = h; a.minute = mi || 0;
+  } else a.sijin = $(`#${id}sijin`).value;
+  return a;
+}
+function who(a) {
+  const t = a.sijin ? `${a.sijin}시` : `${String(a.hour).padStart(2, '0')}:${String(a.minute).padStart(2, '0')}`;
+  return `${a.cal} ${a.y}년 ${a.m}월 ${a.d}일${a.leap && a.cal === '음력' ? '(윤달)' : ''} ${t} · ${a.gender === '남' ? '남자' : '여자'}${a.place === '해외' ? ' · 해외 출생' : ''}`;
+}
+function layout() {
+  document.querySelectorAll('.menu button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
+  $('#relBox').hidden = mode !== 'g';
+  const rel = document.querySelector('input[name=rel]:checked').value;
+  const lover = rel === '연인·부부';
+  $('#relHint').hidden = !lover;
+  $('#people').innerHTML = mode === 'me' ? person('a', '태어난 정보', null, true)
+    : person('a', lover ? '남자' : '첫 번째 사람(A)', lover ? '남' : null, true) + person('b', lover ? '여자' : '두 번째 사람(B)', lover ? '여' : null, true);
+  wire('a'); if (mode === 'g') wire('b');
+  $('#out').innerHTML = ''; $('#st').textContent = '';
+}
+$('#people').addEventListener('change', () => { if ($('#out').innerHTML) { clearOut(); $('#st').textContent = '입력이 바뀌었습니다. 풀이 보기를 다시 눌러 주세요.'; } });
+document.querySelector('.menu').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.m !== mode) { mode = b.dataset.m; layout(); } });
+document.querySelectorAll('input[name=rel]').forEach(e => e.addEventListener('change', layout));
+
+/* 궁합은 아직 비공개(2026-12-12 사용자). true로 바꾸면 메뉴가 보임(서버도 GUNGHAP_ON=1 필요) */
+const GUNGHAP_UI = false;
+$('.menu').hidden = !GUNGHAP_UI;
+/* 계산 서버: 화면을 열자마자 깨워 둔다 */
+const st = $('#st');
+const API = ($('meta[name=saju-api]').content || '/api/saju').replace(/\/+$/, '');
+const call = (path, opt = {}, ms = 90000) => {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  return fetch(API + path, {...opt, signal: c.signal}).finally(() => clearTimeout(t));
+};
+call('/health').catch(() => {});
+
+/* 결과 그리기 */
+const li = (xs, k) => xs && xs.length ? `<ul class="list ${k}">${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+const yrs = (t, xs, k) => xs && xs.length ? `<p class="lab2">${esc(t)}</p><div class="yrs ${k}">${xs.map(y => `<span>${esc(y)}</span>`).join('')}</div>` : '';
+const sec = (title, body) => `<section class="sec"><h2>${esc(title)}</h2>${body}</section>`;
+const months = (t, xs, k) => xs && xs.length ? `<p class="lab2">${esc(t)}</p><ul class="list ${k}">${xs.map(m => `<li><b class="mo">${esc(m['달'])}</b>${m['이유'] ? `<br>${esc(m['이유'])}` : ''}</li>`).join('')}</ul>` : '';
+const paras = xs => (xs || []).map(x => `<p class="para">${esc(x)}</p>`).join('');
+let field = 0, lastMe = null, lastWho = '', lastName = '';
+/* 입력이 잘못되면 앞의 풀이를 지워, 옛 결과가 새 입력의 결과처럼 보이지 않게 한다 */
+const clearOut = () => { $('#out').innerHTML = ''; lastMe = null; };
+/* 이름은 화면에서만 쓴다(서버로 보내지 않음) */
+const nameOf = id => { const e = $(`#${id}name`); return e ? e.value.replace(/\s+/g, ' ').trim().replace(/님$/, '').slice(0, 12) : ''; };
+
+/* 한눈에: 성격 → 올해(조심할 달·괜찮은 달) → 현재 대운을 한 문단으로 잇는다. 문장은 계산 결과 그대로, 이음말만 붙임(D099 보충) */
+const monthsShort = xs => [...new Set((xs || []).map(m => { const r = /(?:(\d{4})년 |양력 )(\d+)월/.exec(m['달']); return r ? (r[1] ? `${r[1]}년 ` : '') + r[2] + '월' : ''; }).filter(Boolean))].join('·');
+const flowTxt = t => t.replace(/^하려던 일은/, '하려던 일이');
+function heroStory(o, name) {
+  const H = o['한눈에'], out = [];
+  out.push((name ? `${name}님은 ` : '') + H['성격']);
+  const y = o['올해'], d = H['현재 대운'];
+  if (H['올해']) {
+    out.push(`${y['해']} 올해는 ${flowTxt(H['올해'])}`);
+    const bad = monthsShort(y['조심할 달']), good = monthsShort(y['괜찮은 달']);
+    if (bad && good) out.push(`달로 보면 ${bad}은 조심하는 편이 좋고, ${good}은 괜찮은 달입니다.`);
+    else if (bad) out.push(`다만 달로 보면 ${bad}은 조심하는 편이 좋습니다.`);
+    else if (good) out.push(`달로 보면 ${good}이 괜찮은 달입니다.`);
+  }
+  if (d) {
+    const lead = H['올해'] ? '더 길게 보면 ' : '';
+    out.push(H['올해'] && d[1] === H['올해'] ? `${lead}현재 대운(${d[0]})도 같은 흐름입니다.` : `${lead}현재 대운(${d[0]})은 ${flowTxt(d[1])}`);
+  }
+  return out.join(' ');
+}
+/* 풀이하는 해가 달력의 올해와 다르면(예: 2026년 12월에 2027년 운세) '올해'를 '2027년'으로 바꿔 보여 준다 */
+const IPCHUN = {2027: '2027년 2월 4일 입춘(오전 10시 40분 무렵)'};
+const nowYear = () => new Date(Date.now() + 9 * 3600e3).getUTCFullYear();
+function yearWords(h, o) {
+  const Y = o['올해'] ? parseInt(o['올해']['해']) : NaN;
+  if (!Y || Y === nowYear()) return h;
+  const J = {'는': '은', '가': '이', '를': '을', '와': '과', '로': '으로'};
+  return h.replace(/(\d{4})년 올해(는|가|를|와|로)?/g, (m, y, j) => `${y}년` + (j ? J[j] : '')).replace(/올해 (\d{4})년/g, '$1년').replace(/\(올해\)/g, '(이번 운세)')
+          .replace(/올해(는|가|를|와|로)?/g, (m, j) => `${Y}년` + (j ? J[j] : ''));
+}
+function drawMe(o, w, name) {
+  let h = `<section class="hero"><div class="seal" aria-hidden="true">한<br>눈에</div>
+    <h2>한눈에 보기</h2><p class="who">${esc((name ? name + '님 · ' : '') + w)}</p>
+    <p class="story">${esc(heroStory(o, name))}</p>
+    ${o['입력_안내'].length ? `<p class="tip">${o['입력_안내'].map(esc).join('<br>')}</p>` : ''}</section>`;
+  const S = o['강점_약점'];
+  h += sec('본인 사주의 강점과 약점', `<p class="lead">${esc(S['lead'])}</p>` + li(S['강점'], 'g') + li(S['약점'], 'b') +
+    (o['성격_더'].length ? `<p class="tip">${esc(o['성격_더'].join(' '))}</p>` : ''));
+  if (o['어울리는_일'].length) h += sec('어울리는 일', paras(o['어울리는_일'].slice(0, -1)) + `<p class="note">${esc(o['어울리는_일'].at(-1))}</p>`);
+  if (o['올해']) {
+    const y = o['올해'];
+    h += sec(`${y['해']} 올해 운세`, (IPCHUN[parseInt(y['해'])] && parseInt(y['해']) !== nowYear() ? `<p class="tip">사주에서는 해가 입춘에 바뀝니다. ${y['해']}의 운은 ${IPCHUN[parseInt(y['해'])]}부터이고, 그 전까지는 ${parseInt(y['해']) - 1}년의 흐름이 이어집니다.</p>` : '') + (y['paras'].length ? paras(y['paras']) : '<p class="para">올해 새로 짚을 만한 변화는 크지 않습니다.</p>') +
+      months('조심할 달', y['조심할 달'], 'b') + months('괜찮은 달', y['괜찮은 달'], 'g') +
+      (y['10년_안에서'] ? `<p class="tip">${esc(y['10년_안에서'])}</p>` : '') +
+      (y['달 흐름'] ? `<p class="tip">${esc(y['달 흐름'])}</p>` : '') + (y['태도'] ? `<p class="tip">${esc(y['태도'])}</p>` : ''));
+  }
+  const n = o['지금_10년'];
+  if (n) h += sec(`현재 대운 (${n['나이']})`, paras(n['paras']) + (n['태도'] ? `<p class="tip">${esc(n['태도'])}</p>` : '') +
+    yrs('조심할 해', n['조심할 해'], 'b') + yrs('좋아지는 해', n['좋아지는 해'], 'g') + yrs('좋은 점과 조심할 점이 함께 있는 해', n['함께 있는 해'], ''));
+  if (o['분야']) {
+    const fs = Object.keys(o['분야']); if (field >= fs.length) field = 0;
+    h += sec('분야별로 보기', `<div class="ft" role="group" aria-label="분야">${fs.map((f, i) => `<button type="button" data-f="${i}" aria-pressed="${i === field}">${esc(f)}</button>`).join('')}</div>` + li(o['분야'][fs[field]], 'n'));
+  }
+  h += sec('풀이 근거', `<details><summary>사주 여덟 글자와 사주 용어로 된 원래 풀이 펼치기</summary>
+    <table><tr><th>자리</th><th>천간</th><th>지지</th></tr>${o['표'].map(r => `<tr><td>${esc(r['자리'])}</td><td>${esc(r['천간'])}</td><td>${esc(r['지지'])}</td></tr>`).join('')}</table>
+    <pre>${esc(o['근거'])}</pre></details>`);
+  h += `<p class="end">${o['안내'].map(esc).join('<br>')}<br>이 풀이는 참고용입니다. 입력한 정보는 저장하지 않으며, 화면을 닫으면 사라집니다.</p>`;
+  $('#out').innerHTML = yearWords(h, o);
+}
+/* 궁합 화면(D099 ⑯): 한눈에 한 문단, 상대가 가진 기운을 첫 줄로, 운·돈·직업을 글로, 이름(화면에서만) */
+function drawG(o, w, names) {
+  const A = o['A'], B = o['B'];
+  const NM = {}; if (names[0]) NM[A] = names[0]; if (names[1]) NM[B] = names[1];
+  const L = x => NM[x] ? NM[x] + '님' : x;
+  const top = x => NM[x] ? '은' : '는';
+  const JFIX = {'는': '은', '가': '이', '와': '과', '를': '을', '로': '으로'};
+  const rn = t => Object.keys(NM).length ? String(t).replace(/(남자|여자|(?<![A-Za-z])[AB](?![A-Za-z]))(에게|는|가|와|를|로|의|도|은|이|과|을)?/g,
+    (m, who, js) => NM[who] ? NM[who] + '님' + (js ? (JFIX[js] || js) : '') : m) : String(t);
+  const P = xs => (xs || []).map(x => `<p class="para">${esc(rn(x))}</p>`).join('');
+  const ab = `${L(A)}에게 ${L(B)}${top(B)}`, ba = `${L(B)}에게 ${L(A)}${top(A)}`;
+  const s1 = o['남자에게 여자는_한줄'], s2 = o['여자에게 남자는_한줄'];
+  const story = [`${ab} ${s1}`, s1 === s2 ? `${L(B)}에게 ${L(A)}도 마찬가지입니다.` : `반대로 ${ba} ${s2}`];
+  const both = o['함께 조심할 해'];
+  story.push(both.length ? `두 사람의 운을 함께 보면 ${both.join('·')}은 둘 다 조심하는 편이 좋은 해입니다.` : '두 사람의 운을 함께 보면 같은 해에 함께 힘든 시기는 보이지 않습니다.');
+  if (o['관계'] === '연인·부부' && o['둘 다 인연 신호'].length) story.push(`두 사람 모두에게 인연 신호가 있는 해는 ${o['둘 다 인연 신호'].join('·')}입니다. 시기를 단정하지는 않습니다.`);
+  let h = `<section class="hero"><div class="seal" aria-hidden="true">궁<br>합</div>
+    <h2>한눈에 보기</h2><p class="who">${w}</p>
+    <div class="scores"><div><span class="k">${esc(ab)}</span><span class="score">${esc(o['점수_남자'])}</span>점</div>
+      <div><span class="k">${esc(ba)}</span><span class="score">${esc(o['점수_여자'])}</span>점</div></div>
+    <p class="story">${esc(rn(story.join(' ')))}</p>
+    ${o['입력_안내'].length ? `<p class="tip">${o['입력_안내'].map(x => esc(rn(x))).join('<br>')}</p>` : ''}
+    <p class="note">${esc(o['점수_안내'])}</p></section>`;
+  const lead = xs => { const k = xs.findIndex(x => /기운을 갖고 있습니다\.$/.test(x)); return k < 0 ? xs : [xs[k], ...xs.filter((_, i) => i !== k)]; };
+  h += sec(ab, P(lead(o['남자에게 여자는'])));
+  h += sec(ba, P(lead(o['여자에게 남자는'])));
+  const U = o['운'];
+  const dae = (x, ls) => ls.map((t, i) => { const m = /^(현재|다음) 대운\(([^)]*)\): (.*)$/.exec(t); return m ? `${i === 0 ? L(x) + '의 ' : ''}${m[1]} 대운(${m[2]})은 ${m[3]}` : t; }).join(' ');
+  h += sec('두 사람의 운', [A, B].map(x => `<p class="lab2">${esc(L(x))}</p><p class="para">${esc(rn(dae(x, U[x]['대운'])))}</p>${yrs(L(x) + (NM[x] ? '이' : '가') + ' 힘든 해', U[x]['힘든 해'], 'b')}`).join('') +
+    `<p class="tip">${both.length ? '두 사람이 함께 조심할 해: ' + both.map(esc).join(', ') : '두 사람이 같은 해에 함께 힘든 시기는 보이지 않습니다.'}</p>`);
+  if (o['관계'] === '연인·부부') {
+    const S = o['인연 신호'];
+    h += sec('인연 신호가 있는 해', yrs(L(A), S['남자'], 'g') + yrs(L(B), S['여자'], 'g') +
+      `<p class="tip">${o['둘 다 인연 신호'].length ? '두 사람 모두 신호가 있는 해: ' + o['둘 다 인연 신호'].map(esc).join(', ') : '두 사람에게 같은 해에 함께 신호가 있는 해는 보이지 않습니다.'} 시기를 단정하지는 않습니다.</p>`);
+  }
+  const when = t => t.replace(/^(현재 대운|다음 대운|\d{4}년) · /, '$1에는 ');
+  if (o['남자 돈·직업'].length) h += sec(`${L(A)} 쪽 돈·직업 운`, P(o['남자 돈·직업'].map(when)));
+  if ((o['두 사람 돈·직업'] || []).length) h += sec('두 사람의 돈·직업 운', o['두 사람 돈·직업'].map(t => { const m = /^([^:]+): (.*)$/.exec(t); return m ? `<p class="lab2">${esc(L(m[1]))}</p><p class="para">${esc(rn(m[2]))}</p>` : `<p class="para">${esc(rn(t))}</p>`; }).join(''));
+  h += sec('풀이 근거', `<details><summary>사주 용어로 된 원래 궁합 풀이 펼치기</summary><pre>${esc(o['근거'])}</pre></details>`);
+  h += `<p class="end">궁합은 상대의 기운이 내 사주를 돕는지와 두 사람의 운 흐름을 중심으로 봅니다. 이 풀이는 참고용입니다. 입력한 정보는 저장하지 않으며, 화면을 닫으면 사라집니다.</p>`;
+  $('#out').innerHTML = h;
+}
+$('#out').addEventListener('click', e => { const b = e.target.closest('.ft button'); if (b && lastMe) { field = +b.dataset.f; drawMe(lastMe, lastWho, lastName); } });
+
+let busy = false;
+$('#f').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  if (busy) return;
+  let path = '', body, w, nm = '', gnames = ['', ''];
+  try {
+    if (mode === 'me') { body = read('a'); w = who(body); }
+    if (mode === 'me') nm = nameOf('a');
+    else {
+      const rel = document.querySelector('input[name=rel]:checked').value;
+      const a = read('a'), b = read('b');
+      body = {relation: rel, a, b}; path = '/gunghap';
+      gnames = [nameOf('a'), nameOf('b')];
+      const [na, nb] = (rel === '연인·부부' ? ['남자', '여자'] : ['A', 'B']).map((x, i) => gnames[i] ? gnames[i] + '님' : x);
+      w = `${esc(na)}: ${esc(who(a))}<br>${esc(nb)}: ${esc(who(b))}`;
+    }
+  } catch (e) { clearOut(); st.innerHTML = `<span class="err">${esc(e.message)}</span>`; return; }
+  busy = true; $('#go').disabled = true; st.textContent = '계산하는 중…';
+  const slow = setTimeout(() => { st.textContent = '서버를 깨우는 중입니다. 처음 한 번은 조금 걸릴 수 있습니다…'; }, 2500);
+  try {
+    const res = await call(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    let o = null; try { o = await res.json(); } catch (e) {}
+    if (!o || !o.ok) { clearOut(); st.innerHTML = `<span class="err">${esc((o && o.err) || '잠시 문제가 생겼습니다. 조금 뒤 다시 눌러 주세요.')}</span>`; return; }
+    st.textContent = ''; field = 0;
+    if (mode === 'me') { lastMe = o.v; lastWho = w; lastName = nm; drawMe(o.v, w, nm); } else { lastMe = null; drawG(o.v, w, gnames); }
+    $('#out').scrollIntoView({behavior: 'smooth'});
+  } catch (e) {
+    st.innerHTML = '<span class="err">서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.</span>';
+  } finally { clearTimeout(slow); busy = false; $('#go').disabled = false; }
+});
+layout();
+}
+</script>
+</body>
+</html>
