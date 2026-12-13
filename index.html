@@ -106,12 +106,25 @@ td,th{border:1px solid var(--line);padding:6px 8px;text-align:center}
 .share button.main{background:var(--ink);color:var(--bg)}
 .share .msg{margin-top:10px;font-size:14px;color:var(--good);min-height:1.4em}
 .share .more{margin-top:6px}
+/* 공지·후기·바닥글(2026-12-13 사용자: 후기 승인 후 공개, 공지 칸, 개인정보처리방침·이용약관·문의) */
+.ntop{margin:0 0 12px;font-size:14.5px}.ntop a{color:var(--ink)}.ntop b{color:var(--red);margin-right:6px}
+.board{border-top:1px solid var(--line);padding-top:24px;padding-bottom:8px}
+.board h2{font:700 20px/1.4 "Noto Serif KR",serif;margin:0 0 10px}
+.rv{list-style:none;margin:0;padding:0}.rv li{border-top:1px solid var(--line);padding:10px 0}
+.rv .st{color:var(--red);letter-spacing:1px}.rv .meta{font-size:13px;color:var(--mute);margin-left:6px}.rv p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.board details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px;background:var(--card)}
+.board summary{cursor:pointer;font-weight:700}
+textarea{width:100%;min-height:96px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.nt{list-style:none;margin:0;padding:0}.nt li{border-top:1px solid var(--line);padding:10px 0}.nt .dt{font-size:13px;color:var(--mute);margin-right:6px}.nt p{margin:4px 0 0;font-size:15px}
+.foot{border-top:1px solid var(--line);padding-top:18px;padding-bottom:40px;text-align:center;font-size:14px;color:var(--mute)}.foot a{color:var(--mute)}.foot p{margin:6px 0 0;font-size:13px}
 .share .more a,.share .more button{display:inline-block;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 18px;min-height:44px;text-decoration:none;margin:4px}
 .share .tip2{font-size:14px;color:var(--mute);margin:8px 0 0}
 </style>
 <header class="top"><div class="wrap">
   <h1 style="font-size:28px">사주 풀이</h1>
   <p>태어난 날과 시각으로 타고난 성격과 운의 흐름을 쉬운 말로 풀어 드립니다. 가입 없이 무료입니다.</p>
+  <p class="ntop" id="ntop" hidden></p>
   <div class="menu" role="group" aria-label="메뉴" hidden><button type="button" data-m="me" aria-pressed="true">내 사주</button><button type="button" data-m="g" aria-pressed="false">궁합</button></div>
 </div></header>
 
@@ -138,6 +151,33 @@ td,th{border:1px solid var(--line);padding:6px 8px;text-align:center}
     <p class="tip2" id="shareTip"></p>
   </div>
 </aside>
+
+<section class="board wrap" id="reviews" aria-labelledby="rvH">
+  <h2 id="rvH">이용 후기</h2>
+  <div id="rvList"><p class="hint">후기를 불러오는 중…</p></div>
+  <details id="rvWrite"><summary>후기 남기기</summary>
+    <form id="rf" novalidate>
+      <div class="row"><span class="lab">별점</span><div class="seg" role="radiogroup" aria-label="별점">
+        <input type="radio" name="rs" id="rs5" value="5"><label for="rs5" aria-label="5점">★★★★★</label><input type="radio" name="rs" id="rs4" value="4"><label for="rs4" aria-label="4점">★★★★</label><input type="radio" name="rs" id="rs3" value="3"><label for="rs3" aria-label="3점">★★★</label><input type="radio" name="rs" id="rs2" value="2"><label for="rs2" aria-label="2점">★★</label><input type="radio" name="rs" id="rs1" value="1"><label for="rs1" aria-label="1점">★</label></div></div>
+      <div class="row"><span class="lab">본 풀이</span><div class="seg"><input type="radio" name="rk" id="rk1" value="사주" checked><label for="rk1">내 사주</label><input type="radio" name="rk" id="rk2" value="궁합"><label for="rk2">궁합</label></div></div>
+      <div class="row"><label class="lab" for="rbody">후기</label>
+        <textarea id="rbody" maxlength="200" placeholder="풀이를 보고 느낀 점을 적어 주세요."></textarea>
+        <p class="hint"><span id="rcount">0</span>/200자 · 이름, 연락처, 생년월일 같은 개인정보는 적지 말아 주세요. 운영자가 확인한 뒤 올라갑니다. 만 14세 미만은 후기를 남기지 말아 주세요.</p></div>
+      <input type="text" class="hp" id="rhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="hint">후기를 보내면 <a href="privacy.html">개인정보처리방침</a>에 적힌 대로 별점과 글이 저장됩니다.</p>
+      <button class="go" type="submit" id="rgo" style="margin-top:10px">후기 보내기</button>
+      <p class="status" id="rst" aria-live="polite"></p>
+    </form>
+  </details>
+</section>
+<section class="board wrap" id="notices" aria-labelledby="ntH" hidden>
+  <h2 id="ntH">공지</h2>
+  <ul class="nt" id="ntList"></ul>
+</section>
+<footer class="foot wrap">
+  <a href="privacy.html"><b>개인정보처리방침</b></a> · <a href="terms.html">이용약관</a> · <a href="mailto:ygkim1216@gmail.com?subject=%EC%82%AC%EC%A3%BC%20%ED%92%80%EC%9D%B4%20%EB%AC%B8%EC%9D%98">문의하기</a>
+  <p>ksaju.me.kr · 가입 없이 무료 · 입력한 정보는 저장하지 않습니다</p>
+</footer>
 
 <script>
 {
@@ -249,7 +289,9 @@ const call = (path, opt = {}, ms = 90000) => {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   return fetch(API + path, {...opt, signal: c.signal}).finally(() => clearTimeout(t));
 };
-call('/health').catch(() => {});
+/* 방문 수: 탭마다 한 번만 센다(탭 저장 공간에 표시 하나, 탭을 닫으면 사라짐). 개인정보 없음 */
+let seen = false; try { seen = sessionStorage.getItem('v') === '1'; sessionStorage.setItem('v', '1'); } catch (e) {}
+call(seen ? '/health' : '/hello').catch(() => {});
 
 /* 결과 그리기 */
 const li = (xs, k) => xs && xs.length ? `<ul class="list ${k}">${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
@@ -439,6 +481,43 @@ $('#shareBtn').addEventListener('click', async () => {
   }
   copyLink();
   showMore(why);
+});
+
+/* 공지: 같은 사이트의 notices.json(최신이 맨 앞) */
+fetch('notices.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : []).then(ns => {
+  if (!Array.isArray(ns) || !ns.length) return;
+  $('#ntop').innerHTML = `<b>공지</b><a href="#notices">${esc(ns[0].title)}</a>`; $('#ntop').hidden = false;
+  $('#ntList').innerHTML = ns.slice(0, 10).map(n => `<li><span class="dt">${esc(n.date)}</span><b>${esc(n.title)}</b>${n.body ? `<p>${esc(n.body)}</p>` : ''}</li>`).join('');
+  $('#notices').hidden = false;
+}).catch(() => {});
+
+/* 후기: 운영자가 승인한 것만 보임 */
+const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+const loadReviews = () => call('/reviews', {}, 20000).then(r => r.json()).then(o => {
+  if (!o || !o.ok) throw 0;
+  $('#rvList').innerHTML = o.list.length ? `<ul class="rv">${o.list.map(r => `<li><span class="st" aria-label="${r.stars}점">${stars(r.stars)}</span><span class="meta">${esc(r.kind)} · ${esc(r.date)}</span><p>${esc(r.body)}</p></li>`).join('')}</ul>`
+    : '<p class="hint">아직 올라온 후기가 없습니다. 첫 후기를 남겨 주세요.</p>';
+}).catch(() => { $('#rvList').innerHTML = '<p class="hint">후기를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>'; });
+setTimeout(loadReviews, 800);
+$('#rbody').addEventListener('input', () => { $('#rcount').textContent = [...$('#rbody').value].length; });
+$('#rvWrite').addEventListener('toggle', () => { if ($('#rvWrite').open) { const k = mode === 'g' ? '#rk2' : '#rk1'; $(k).checked = true; } });
+let rbusy = false;
+$('#rf').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  if (rbusy) return;
+  const rst = $('#rst'), sv = document.querySelector('input[name=rs]:checked');
+  if (!sv) { rst.innerHTML = '<span class="err">별점을 골라 주세요.</span>'; return; }
+  const body = $('#rbody').value.trim();
+  if ([...body].length < 5) { rst.innerHTML = '<span class="err">후기를 5자 이상 적어 주세요.</span>'; return; }
+  rbusy = true; $('#rgo').disabled = true; rst.textContent = '보내는 중…';
+  try {
+    const res = await call('/review', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({stars: +sv.value, body, kind: document.querySelector('input[name=rk]:checked').value, hp: $('#rhp').value})}, 20000);
+    let o = null; try { o = await res.json(); } catch (e) {}
+    if (o && o.ok) { rst.textContent = o.msg; $('#rbody').value = ''; $('#rcount').textContent = '0'; sv.checked = false; }
+    else rst.innerHTML = `<span class="err">${esc((o && o.err) || '후기를 보내지 못했습니다. 잠시 뒤 다시 해 주세요.')}</span>`;
+  } catch (e) { rst.innerHTML = '<span class="err">서버에 연결하지 못했습니다. 잠시 뒤 다시 해 주세요.</span>'; }
+  finally { rbusy = false; $('#rgo').disabled = false; }
 });
 }
 </script>
