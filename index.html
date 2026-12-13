@@ -117,6 +117,7 @@ td,th{border:1px solid var(--line);padding:6px 8px;text-align:center}
 textarea{width:100%;min-height:96px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .nt{list-style:none;margin:0;padding:0}.nt li{border-top:1px solid var(--line);padding:10px 0}.nt .dt{font-size:13px;color:var(--mute);margin-right:6px}.nt p{margin:4px 0 0;font-size:15px}
+.foot .visit{margin:0 0 10px;font-size:14px;color:var(--ink)}
 .foot{border-top:1px solid var(--line);padding-top:18px;padding-bottom:40px;text-align:center;font-size:14px;color:var(--mute)}.foot a{color:var(--mute)}.foot p{margin:6px 0 0;font-size:13px}
 .share .more a,.share .more button{display:inline-block;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 18px;min-height:44px;text-decoration:none;margin:4px}
 .share .tip2{font-size:14px;color:var(--mute);margin:8px 0 0}
@@ -175,6 +176,7 @@ textarea{width:100%;min-height:96px;padding:8px 10px;border:1px solid var(--line
   <ul class="nt" id="ntList"></ul>
 </section>
 <footer class="foot wrap">
+  <p class="visit" id="visit" hidden></p>
   <a href="privacy.html"><b>개인정보처리방침</b></a> · <a href="terms.html">이용약관</a> · <a href="mailto:ygkim1216@gmail.com?subject=%EC%82%AC%EC%A3%BC%20%ED%92%80%EC%9D%B4%20%EB%AC%B8%EC%9D%98">문의하기</a>
   <p>ksaju.me.kr · 가입 없이 무료 · 입력한 정보는 저장하지 않습니다</p>
 </footer>
@@ -482,6 +484,13 @@ $('#shareBtn').addEventListener('click', async () => {
   copyLink();
   showMore(why);
 });
+
+/* 방문 수(2026-12-13 사용자 '나'): 오늘·누적. 서버가 5분마다 새로 셈 */
+setTimeout(() => call('/stats', {}, 20000).then(r => r.json()).then(o => {
+  if (!o || !o.ok) return;
+  const f = n => Number(n || 0).toLocaleString('ko-KR');
+  $('#visit').textContent = `오늘 ${f(o.today)}명 · 누적 ${f(o.total)}명 방문`; $('#visit').hidden = false;
+}).catch(() => {}), 1200);
 
 /* 공지: 같은 사이트의 notices.json(최신이 맨 앞) */
 fetch('notices.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : []).then(ns => {
