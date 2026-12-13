@@ -118,8 +118,8 @@ td,th{border:1px solid var(--line);padding:6px 8px;text-align:center}
 <main class="wrap">
 <form id="f" novalidate>
   <fieldset id="relBox" hidden><legend>관계</legend>
-    <div class="row"><div class="seg"><input type="radio" name="rel" id="r1" value="연인·부부" checked><label for="r1">연인·부부</label><input type="radio" name="rel" id="r2" value="동업·직장"><label for="r2">동업·직장</label></div>
-    <p class="hint" id="relHint">연인·부부 궁합은 남자 한 사람, 여자 한 사람을 넣어 주세요.</p></div>
+    <div class="row"><div class="seg"><input type="radio" name="rel" id="r1" value="연인·부부" checked><label for="r1">연인·부부</label><input type="radio" name="rel" id="r3" value="친구"><label for="r3">친구</label><input type="radio" name="rel" id="r2" value="동업·직장"><label for="r2">동업·직장</label></div>
+    <p class="hint" id="relHint"></p></div>
   </fieldset>
   <div id="people"></div>
   <button class="go" id="go" type="submit">풀이 보기</button>
@@ -220,12 +220,16 @@ function who(a) {
   const t = a.sijin ? `${a.sijin}시` : `${String(a.hour).padStart(2, '0')}:${String(a.minute).padStart(2, '0')}`;
   return `${a.cal} ${a.y}년 ${a.m}월 ${a.d}일${a.leap && a.cal === '음력' ? '(윤달)' : ''} ${t} · ${a.gender === '남' ? '남자' : '여자'}${a.place === '해외' ? ' · 해외 출생' : ''}`;
 }
+/* 궁합 관계(2026-12-13 사용자 추천안): 연인·부부는 두 사람 모두 만 19세 이상, 친구는 나이 제한 없이 연애·결혼·돈 이야기 빼고 */
+const REL_HINT = {'연인·부부': '남자 한 사람, 여자 한 사람을 넣어 주세요. 두 사람 모두 만 19세 이상일 때 볼 수 있습니다.',
+  '친구': '나이 제한 없이 볼 수 있습니다. 연애·결혼·돈 이야기는 빼고, 서로 잘 맞는지와 함께 조심할 해를 보여 드립니다.',
+  '동업·직장': '함께 일하는 두 사람의 궁합과 각자의 돈·직업 운까지 보여 드립니다.'};
 function layout() {
   document.querySelectorAll('.menu button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
   $('#relBox').hidden = mode !== 'g';
   const rel = document.querySelector('input[name=rel]:checked').value;
   const lover = rel === '연인·부부';
-  $('#relHint').hidden = !lover;
+  $('#relHint').textContent = REL_HINT[rel] || '';
   $('#people').innerHTML = mode === 'me' ? person('a', '태어난 정보', null, true)
     : person('a', lover ? '남자' : '첫 번째 사람(A)', lover ? '남' : null, true) + person('b', lover ? '여자' : '두 번째 사람(B)', lover ? '여' : null, true);
   wire('a'); if (mode === 'g') wire('b');
@@ -235,8 +239,8 @@ $('#people').addEventListener('change', () => { if ($('#out').innerHTML) { clear
 document.querySelector('.menu').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.m !== mode) { mode = b.dataset.m; layout(); } });
 document.querySelectorAll('input[name=rel]').forEach(e => e.addEventListener('change', layout));
 
-/* 궁합은 아직 비공개(2026-12-12 사용자). true로 바꾸면 메뉴가 보임(서버도 GUNGHAP_ON=1 필요) */
-const GUNGHAP_UI = false;
+/* 궁합 공개(2026-12-13 사용자 '추천안으로 열어봐'). 서버도 GUNGHAP_ON=1 필요 */
+const GUNGHAP_UI = true;
 $('.menu').hidden = !GUNGHAP_UI;
 /* 계산 서버: 화면을 열자마자 깨워 둔다 */
 const st = $('#st');
@@ -362,7 +366,7 @@ function drawG(o, w, names) {
   if (o['남자 돈·직업'].length) h += sec(`${L(A)} 쪽 돈·직업 운`, P(o['남자 돈·직업'].map(when)));
   if ((o['두 사람 돈·직업'] || []).length) h += sec('두 사람의 돈·직업 운', o['두 사람 돈·직업'].map(t => { const m = /^([^:]+): (.*)$/.exec(t); return m ? `<p class="lab2">${esc(L(m[1]))}</p><p class="para">${esc(rn(m[2]))}</p>` : `<p class="para">${esc(rn(t))}</p>`; }).join(''));
   h += sec('풀이 근거', `<details><summary>사주 용어로 된 원래 궁합 풀이 펼치기</summary><pre>${esc(o['근거'])}</pre></details>`);
-  h += `<p class="end">궁합은 상대의 기운이 내 사주를 돕는지와 두 사람의 운 흐름을 중심으로 봅니다. 이 풀이는 참고용입니다. 입력한 정보는 저장하지 않으며, 화면을 닫으면 사라집니다.</p>`;
+  h += `<p class="end">${o['관계'] === '친구' ? '친구 궁합은 연애·결혼·돈 이야기는 빼고, ' : '궁합은 '}상대의 기운이 내 사주를 돕는지와 두 사람의 운 흐름을 중심으로 봅니다. 이 풀이는 참고용입니다. 입력한 정보는 저장하지 않으며, 화면을 닫으면 사라집니다.</p>`;
   $('#out').innerHTML = h;
 }
 $('#out').addEventListener('click', e => { const b = e.target.closest('.ft button'); if (b && lastMe) { field = +b.dataset.f; drawMe(lastMe, lastWho, lastName); } });
