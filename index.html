@@ -121,11 +121,53 @@ textarea{width:100%;min-height:96px;padding:8px 10px;border:1px solid var(--line
 .foot{border-top:1px solid var(--line);padding-top:18px;padding-bottom:40px;text-align:center;font-size:14px;color:var(--mute)}.foot a{color:var(--mute)}.foot p{margin:6px 0 0;font-size:13px}
 .share .more a,.share .more button{display:inline-block;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 18px;min-height:44px;text-decoration:none;margin:4px}
 .share .tip2{font-size:14px;color:var(--mute);margin:8px 0 0}
+/* 포춘쿠키·해답노트(2026-12-20 사용자: 둘 다, 문장은 겹치지 않게 많이) */
+.fun{border-top:1px solid var(--line);padding-top:24px;padding-bottom:8px}
+.fun h2{font:700 20px/1.4 "Noto Serif KR",serif;margin:0 0 4px}
+.fun .sub{margin:0 0 14px;font-size:14px;color:var(--mute)}
+.fungrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fcard{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:10px;text-align:center}
+.fcard h3{font-size:18px}
+.fcard .hint{text-align:center}
+.cookie{width:170px;height:110px;margin:4px auto 0;display:block;overflow:visible}
+.cookie .l,.cookie .r{transition:transform .5s cubic-bezier(.2,.8,.3,1.2);transform-box:view-box;transform-origin:100px 84px}
+.cookie .slip,.cookie .crease{transition:opacity .25s}
+.cookie.open .l{transform:translate(-16px,4px) rotate(-16deg)}.cookie.open .r{transform:translate(16px,4px) rotate(16deg)}.cookie.open .slip,.cookie.open .crease{opacity:0}
+.paper{position:relative;display:none;background:#fdfcf8;background-image:linear-gradient(180deg,rgba(255,255,255,.9),rgba(236,231,220,.55) 48%,rgba(255,255,255,.85) 56%,rgba(232,227,214,.6));color:#222;border:0;border-radius:1px;padding:14px 52px 13px;font:500 15.5px/1.65 "Noto Sans KR",sans-serif;word-break:keep-all;text-align:center;box-shadow:0 1px 1px rgba(0,0,0,.08),0 6px 14px rgba(60,45,20,.16);transform:rotate(-.8deg);animation:pull .55s cubic-bezier(.2,.9,.3,1.15)}
+.paper::before,.paper::after{content:"";position:absolute;top:6px;bottom:6px;width:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 64'%3E%3Cg fill='none' stroke='%23b39257' stroke-width='1.1' stroke-linecap='round'%3E%3Ccircle cx='20' cy='32' r='5'/%3E%3Ccircle cx='20' cy='32' r='1.6' fill='%23b39257'/%3E%3Cpath d='M20 24c-3-3-3-6 0-8 3 2 3 5 0 8zM20 40c-3 3-3 6 0 8 3-2 3-5 0-8zM12 32c-3-3-6-3-8 0 2 3 5 3 8 0zM28 32c3-3 6-3 8 0-2 3-5 3-8 0z'/%3E%3Cpath d='M14 26c-4-4-4-9 0-12M26 26c4-4 4-9 0-12M14 38c-4 4-4 9 0 12M26 38c4 4 4 9 0 12'/%3E%3Cpath d='M14 14c-1-3 1-5 3-4M26 14c1-3-1-5-3-4M14 50c-1 3 1 5 3 4M26 50c1 3-1 5-3 4'/%3E%3Cpath d='M6 8c3 0 5 2 5 5M34 8c-3 0-5 2-5 5M6 56c3 0 5-2 5-5M34 56c-3 0-5-2-5-5'/%3E%3Ccircle cx='8' cy='20' r='1'/%3E%3Ccircle cx='32' cy='20' r='1'/%3E%3Ccircle cx='8' cy='44' r='1'/%3E%3Ccircle cx='32' cy='44' r='1'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.9}
+.paper::before{left:8px}.paper::after{right:8px;transform:scaleX(-1)}
+.paper.on{display:block}
+@keyframes pull{from{opacity:0;transform:translateY(-26px) scaleY(.25)}to{opacity:1;transform:rotate(-.8deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+.note{min-height:112px;border-radius:10px;background:var(--band);color:var(--ink);display:grid;place-items:center;padding:16px;font:600 18px/1.6 "Noto Serif KR",serif;word-break:keep-all}
+.note.wait{font:400 15px/1.6 "Noto Sans KR",sans-serif;color:var(--mute)}
+.note.on{animation:pop .45s ease-out}
+.fbtn{min-height:46px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.fbtn.sub2{background:var(--card);color:var(--ink);border:1px solid var(--ink);font-weight:500}
+.frow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.frow button{flex:1 1 auto}
+.fmsg{font-size:13.5px;color:var(--good);min-height:1.3em;margin:0}
+/* 시안 2 밤하늘(2026-12-20 사용자 선택) + 쿠키 흔들기 */
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.cookie.shake{animation:shake .38s ease-in-out}
+.d2 .fcard{border:1px solid #2c3a66;color:#f3ead7;background-color:#121a33;
+  background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 88% 46%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 22% 62%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 60% 84%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 40% 30%,#cfd8ff 50%,transparent 51%),radial-gradient(1px 1px at 8% 90%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 95% 92%,#ffe9a8 50%,transparent 51%)}
+.d2 .fcard h3{color:#e9c46a;font-size:20px;letter-spacing:.02em}
+.d2 .fcard .hint{color:#aab3cf}
+.d2 .cookie{width:200px;height:130px;filter:drop-shadow(0 0 12px rgba(233,196,106,.45))}
+.d2 .note{background:rgba(5,10,28,.55);border:1px solid #33427a;color:#f7e7b4;font:600 20px/1.6 "Noto Serif KR",serif;min-height:140px;box-shadow:inset 0 0 30px rgba(233,196,106,.08)}
+.d2 .note.wait{color:#aab3cf;font:400 15px/1.6 "Noto Sans KR",sans-serif}
+@keyframes glow{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+.d2 .note.on{animation:glow .7s ease-out}
+.d2 .fbtn:not(.sub2){background:#e9c46a;color:#1a1f33}
+.d2 .fbtn.sub2{background:transparent;color:#f3ead7;border-color:#e9c46a}
+.d2 .fmsg{color:#9fe0bf}
+.ftop{margin:-4px 0 12px;font-size:14.5px}.ftop a{color:var(--red);font-weight:700}
 </style>
 <header class="top"><div class="wrap">
   <h1 style="font-size:28px">사주 풀이</h1>
   <p>태어난 날과 시각으로 타고난 성격과 운의 흐름을 쉬운 말로 풀어 드립니다. 가입 없이 무료입니다.</p>
   <p class="ntop" id="ntop" hidden></p>
+  <p class="ftop"><a href="#fun">포춘쿠키 · 해답노트 보기 ↓</a></p>
   <div class="menu" role="group" aria-label="메뉴" hidden><button type="button" data-m="me" aria-pressed="true">내 사주</button><button type="button" data-m="g" aria-pressed="false">궁합</button></div>
 </div></header>
 
@@ -142,6 +184,41 @@ textarea{width:100%;min-height:96px;padding:8px 10px;border:1px solid var(--line
 </form>
 <section id="out" aria-live="polite"></section>
 </main>
+<section class="fun wrap d2" id="fun" aria-labelledby="funH">
+  <h2 id="funH">재미로 보기</h2>
+  <p class="sub">생년월일 없이 바로 볼 수 있습니다. 재미로 보는 한마디예요.</p>
+  <div class="fungrid">
+    <div class="fcard" id="ck">
+      <h3>포춘쿠키</h3>
+      <svg class="cookie" id="ckSvg" viewBox="0 0 200 130" aria-hidden="true">
+        <defs>
+          <radialGradient id="ckB" cx="50%" cy="20%" r="80%"><stop offset="0" stop-color="#fde3a6"/><stop offset=".5" stop-color="#efbd65"/><stop offset="1" stop-color="#c98431"/></radialGradient>
+          <linearGradient id="ckI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9651f"/><stop offset="1" stop-color="#dca050"/></linearGradient>
+          <linearGradient id="ckC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4f16" stop-opacity="0"/><stop offset="1" stop-color="#8a4f16" stop-opacity=".55"/></linearGradient>
+        </defs>
+        <ellipse class="sh" cx="100" cy="116" rx="72" ry="6" fill="#000" opacity=".12"/>
+        <path class="l" d="M28 98 C50 84 78 78 100 72 L100 93 C76 101 48 105 28 98 Z" fill="url(#ckI)" stroke="#a7671f" stroke-width="1.5" stroke-linejoin="round"/>
+        <path class="r" d="M172 98 C150 84 122 78 100 72 L100 93 C124 101 152 105 172 98 Z" fill="url(#ckI)" stroke="#a7671f" stroke-width="1.5" stroke-linejoin="round"/>
+        <g class="slip"><rect x="96" y="77" width="64" height="12" rx="1.5" fill="#fffdf5" stroke="#d6c9ab" transform="rotate(8 100 83)"/><path d="M110 83 h38" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 3" transform="rotate(8 100 83)"/></g>
+        <g class="l"><path d="M100 26 C50 24 14 60 28 98 C50 84 78 78 100 72 Z" fill="url(#ckB)" stroke="#a7671f" stroke-width="2" stroke-linejoin="round"/><path d="M40 60 C48 42 66 33 86 32" fill="none" stroke="#fff6dc" stroke-width="4" stroke-linecap="round" opacity=".8"/><g fill="#9a5a1a" opacity=".25"><circle cx="52" cy="66" r="1.3"/><circle cx="68" cy="52" r="1"/><circle cx="44" cy="82" r="1.1"/><circle cx="80" cy="64" r="1"/></g></g>
+        <g class="r"><path d="M100 26 C150 24 186 60 172 98 C150 84 122 78 100 72 Z" fill="url(#ckB)" stroke="#a7671f" stroke-width="2" stroke-linejoin="round"/><g fill="#9a5a1a" opacity=".25"><circle cx="148" cy="64" r="1.3"/><circle cx="132" cy="50" r="1"/><circle cx="158" cy="82" r="1.1"/><circle cx="120" cy="62" r="1"/></g></g>
+        <path class="crease" d="M100 30 C95 46 95 60 100 72 C105 60 105 46 100 30 Z" fill="url(#ckC)"/>
+      </svg>
+      <p class="paper" id="ckPaper" aria-live="polite"></p>
+      <button type="button" class="fbtn" id="ckBtn">쿠키 깨기</button>
+      <div class="frow" id="ckMore" hidden><button type="button" class="fbtn sub2" id="ckAgain">새 쿠키 깨기</button><button type="button" class="fbtn sub2" id="ckShare">이 한마디 공유하기</button></div>
+      <p class="fmsg" id="ckMsg" aria-live="polite"></p>
+    </div>
+    <div class="fcard" id="an">
+      <h3>해답노트</h3>
+      <div class="note wait" id="anNote" aria-live="polite">고민 하나를 마음속으로 떠올린 뒤<br>노트를 펼쳐 보세요.</div>
+      <button type="button" class="fbtn" id="anBtn">노트 펼치기</button>
+      <div class="frow" id="anMore" hidden><button type="button" class="fbtn sub2" id="anShare">이 답 공유하기</button></div>
+      <p class="fmsg" id="anMsg" aria-live="polite"></p>
+      <p class="hint">재미로 보는 답입니다. 건강·돈·법처럼 중요한 일은 전문가와 상의해 주세요.</p>
+    </div>
+  </div>
+</section>
 <aside class="share wrap" aria-label="공유">
   <p>도움이 되셨다면 주변에도 알려 주세요.</p>
   <div class="btns"><button type="button" class="main" id="shareBtn">공유하기</button><button type="button" id="copyBtn">링크 복사</button></div>
@@ -528,6 +605,54 @@ $('#rf').addEventListener('submit', async ev => {
   } catch (e) { rst.innerHTML = '<span class="err">서버에 연결하지 못했습니다. 잠시 뒤 다시 해 주세요.</span>'; }
   finally { rbusy = false; $('#rgo').disabled = false; }
 });
+
+/* 포춘쿠키·해답노트: 문장은 같은 사이트의 fun_cookie.json·fun_answer.json. 서버로 아무것도 보내지 않음 */
+const FUN = {};
+const funData = k => FUN[k] ? Promise.resolve(FUN[k]) : fetch('fun_' + k + '.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(o => { if (!Array.isArray(o) || !o.length) throw 0; return (FUN[k] = o); });
+/* 이 기기에서 이미 본 문장은 빼고 섞은 순서대로 꺼냄(다 보면 새로 섞음). 기기에는 섞은 순서 번호와 몇 번째인지만 저장 */
+const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const order = (n, seed) => { const r = rng(seed), p = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; };
+const DECK = {};
+function draw(key, L) {
+  let a = DECK[key];
+  if (!a) { try { a = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {} }
+  if (!a || a.n !== L.length || !(a.p >= 0) || typeof a.s !== 'number') a = {s: Math.floor(Math.random() * 2147483647), p: 0, n: L.length};
+  if (a.p >= L.length) { a.s = Math.floor(Math.random() * 2147483647); a.p = 0; }
+  const t = L[order(L.length, a.s)[a.p]]; a.p++; DECK[key] = a;
+  try { localStorage.setItem(key, JSON.stringify(a)); } catch (e) {}
+  return t;
+}
+/* 포춘쿠키: 누를 때마다 섞인 순서에서 하나 */
+async function openCookie() {
+  try {
+    const t = draw('ksaju_ck', await funData('cookie')), sv = $('#ckSvg'), pp = $('#ckPaper');
+    sv.classList.remove('open', 'shake'); pp.classList.remove('on'); void sv.getBoundingClientRect(); sv.classList.add('shake');
+    setTimeout(() => { sv.classList.remove('shake'); sv.classList.add('open'); pp.textContent = t; pp.classList.add('on'); }, 380);
+    $('#ckBtn').hidden = true; $('#ckMore').hidden = false; $('#ckMsg').textContent = '';
+    $('#ckShare').dataset.t = '포춘쿠키 한마디: "' + t + '"';
+  } catch (e) { $('#ckMsg').innerHTML = '<span class="err">쿠키를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.</span>'; }
+}
+$('#ckBtn').addEventListener('click', openCookie);
+$('#ckAgain').addEventListener('click', openCookie);
+/* 해답노트 */
+$('#anBtn').addEventListener('click', async () => {
+  try {
+    const t = draw('ksaju_ans', await funData('answer'));
+    const nt = $('#anNote'); nt.classList.remove('wait', 'on'); void nt.offsetWidth; nt.textContent = t; nt.classList.add('on');
+    $('#anBtn').textContent = '다른 고민 묻기'; $('#anMore').hidden = false; $('#anMsg').textContent = '';
+    $('#anShare').dataset.t = '해답노트가 준 답: "' + t + '"';
+  } catch (e) { $('#anMsg').innerHTML = '<span class="err">노트를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.</span>'; }
+});
+/* 한마디 공유: 문장과 사이트 주소만 보냄 */
+async function funShare(btn, msg) {
+  const text = btn.dataset.t || '', data = {title: SHARE.title, text: text + '\n무료 사주·포춘쿠키·해답노트', url: SHARE.url};
+  if (navigator.share) { try { await navigator.share(data); msg.textContent = ''; return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const all = data.text + '\n' + data.url;
+  try { await navigator.clipboard.writeText(all); msg.textContent = '복사했습니다. 카카오톡이나 문자에 붙여 넣어 보내세요.'; }
+  catch (e) { msg.textContent = '복사하지 못했습니다. 화면의 문장과 주소 ' + SHARE.url + ' 를 직접 보내 주세요.'; }
+}
+$('#ckShare').addEventListener('click', () => funShare($('#ckShare'), $('#ckMsg')));
+$('#anShare').addEventListener('click', () => funShare($('#anShare'), $('#anMsg')));
 }
 </script>
 </body>
